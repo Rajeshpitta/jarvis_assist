@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JARVIS</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Scanlines overlay -->
+  <div class="scanlines"></div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">JARVIS</div>
+      <div class="header-center">
+        <span class="status-dot"></span>
+        <span class="status-text">ONLINE</span>
+        <span class="divider">|</span>
+        <span id="apiStatus">API: NOT CONFIGURED</span>
+      </div>
+      <div class="header-right">
+        <span id="headerTime"></span>
+        <button class="settings-btn" onclick="toggleSettings()">⚙ SETTINGS</button>
+      </div>
+    </header>
+
+    <!-- SETTINGS PANEL -->
+    <div class="settings-panel" id="settingsPanel">
+      <div class="settings-inner">
+        <div class="settings-title">CONFIGURATION</div>
+        <label>CLAUDE API KEY</label>
+        <input type="password" id="apiKeyInput" placeholder="sk-ant-..." />
+        <small>Get your free key at console.anthropic.com</small>
+        <button class="save-btn" onclick="saveSettings()">SAVE & CLOSE</button>
+      </div>
+    </div>
+
+    <!-- MAIN LAYOUT -->
+    <div class="main">
+
+      <!-- LEFT PANEL -->
+      <div class="left-panel">
+
+        <div class="panel">
+          <div class="panel-title">ARC CORE</div>
+          <div class="reactor-wrap">
+            <canvas id="reactorCanvas" width="140" height="140"></canvas>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">SYSTEM</div>
+          <div class="stat-row">
+            <span class="stat-label">CPU</span>
+            <div class="stat-bar"><div class="stat-fill" style="width:68%"></div></div>
+            <span class="stat-val">68%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">MEM</span>
+            <div class="stat-bar"><div class="stat-fill" style="width:45%"></div></div>
+            <span class="stat-val">45%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">NET</span>
+            <div class="stat-bar"><div class="stat-fill" style="width:82%"></div></div>
+            <span class="stat-val">82%</span>
+          </div>
+          <div class="stat-row">
+            <span class="stat-label">BAT</span>
+            <div class="stat-bar"><div class="stat-fill" style="width:91%"></div></div>
+            <span class="stat-val">91%</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">VOICE</div>
+          <div class="waveform" id="waveform">
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+            <div class="wave-bar"></div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- CHAT AREA -->
+      <div class="chat-area">
+        <div class="panel chat-panel">
+          <div class="panel-title">COMMAND INTERFACE</div>
+          <div class="chat-messages" id="chatMessages">
+            <div class="message jarvis">
+              <div class="avatar">J</div>
+              <div class="bubble">
+                <div class="sender">JARVIS</div>
+                Good day, Sir. All systems are online. Configure your API key in Settings, then speak your command.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- INPUT -->
+        <div class="input-area">
+          <span class="prompt">&gt;</span>
+          <input type="text" id="cmdInput" placeholder="Enter command..." onkeydown="handleKey(event)" />
+          <button class="mic-btn" id="micBtn" onclick="toggleMic()" title="Voice Input">🎤</button>
+          <button class="exec-btn" onclick="sendMessage()">EXECUTE</button>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL -->
+      <div class="right-panel">
+
+        <div class="panel">
+          <div class="panel-title">TIME</div>
+          <div class="time-display" id="timeDisplay">--:--:--</div>
+          <div class="date-display" id="dateDisplay">---</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">QUICK COMMANDS</div>
+          <div class="quick-cmd" onclick="setCmd('What is the weather like today?')">🌤 Weather</div>
+          <div class="quick-cmd" onclick="setCmd('Tell me todays news')">📰 News</div>
+          <div class="quick-cmd" onclick="setCmd('Set an alarm for 7am tomorrow')">⏰ Alarm</div>
+          <div class="quick-cmd" onclick="setCmd('Tell me a joke')">😄 Joke</div>
+          <div class="quick-cmd" onclick="setCmd('What can you do?')">🤖 Help</div>
+          <div class="quick-cmd" onclick="setCmd('Give me a motivational quote')">💡 Motivate</div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-title">STATUS</div>
+          <div class="status-item"><span class="dot green"></span> Claude API</div>
+          <div class="status-item"><span class="dot green"></span> Voice Ready</div>
+          <div class="status-item"><span class="dot yellow"></span> Smart Home</div>
+          <div class="status-item"><span class="dot green"></span> Network</div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <span id="footerStatus">STATUS: STANDBY</span>
+      <span>JARVIS v1.0 — POWERED BY ANTHROPIC CLAUDE</span>
+      <span id="sessionTimer">SESSION: 00:00:00</span>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
